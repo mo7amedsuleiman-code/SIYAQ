@@ -3,100 +3,917 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سياق | SIYAQ - حوكمة المصطلحات والتوطين</title>
+  <title>سياق | SIYAQ — حوكمة المصطلحات والتوطين</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="style.css">
   <style>
-    body { font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif; }
-    .glass-header { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); }
-    .fade-in { animation: fadeIn 0.2s ease-in-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f3;
+      --ink: #0f172a;
+      --muted: #52606d;
+      --line: #dbe3df;
+      --brand: #064e3b;
+      --brand-dark: #022c22;
+      --brand-soft: #ecfdf5;
+      --accent: #059669;
+      --warn-bg: #fffbeb;
+      --warn-line: #fde68a;
+      --warn-ink: #78350f;
+      --danger: #b91c1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .hidden { display: none !important; }
+
+    /* شاشة الدخول */
+    .auth-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .auth-pane {
+      flex: 1 1 430px;
+      background: var(--surface);
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .auth-hero {
+      flex: 1 1 430px;
+      background: linear-gradient(155deg, var(--brand) 0%, var(--brand-dark) 100%);
+      color: #ffffff;
+      padding: 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-sub {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-right: 6px;
+    }
+
+    .auth-card {
+      max-width: 440px;
+      width: 100%;
+      margin: 32px auto;
+    }
+
+    .auth-card h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.25;
+    }
+
+    .auth-card p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: 2px solid rgba(6, 78, 59, 0.2);
+      border-color: var(--brand);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover { background: var(--brand-dark); }
+
+    .hero-pill {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .auth-hero h2 {
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.3;
+    }
+
+    .auth-hero p {
+      margin: 0;
+      color: #d1fae5;
+      font-size: 15px;
+      line-height: 1.85;
+      max-width: 480px;
+    }
+
+    .regions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .region-tag {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 12px;
+      color: #ecfdf5;
+    }
+
+    /* التطبيق الرئيسي */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn.active {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .badge {
+      background: var(--brand-soft);
+      color: var(--brand);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .session-meta {
+      text-align: left;
+      line-height: 1.3;
+    }
+
+    .session-email {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .session-sector {
+      font-size: 11px;
+      color: var(--brand);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .examples-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .examples-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 320px;
+    }
+
+    .panel-head {
+      padding: 12px 16px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .panel-head.emerald {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .panel textarea {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      padding: 16px;
+      resize: none;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .result-body {
+      flex: 1;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.9;
+      white-space: pre-line;
+      color: var(--ink);
+    }
+
+    .notes-bar {
+      background: var(--warn-bg);
+      border-top: 1px solid var(--warn-line);
+      color: var(--warn-ink);
+      padding: 12px 16px;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .lexicon-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .lexicon-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .lexicon-filters input,
+    .lexicon-filters select {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      background: var(--surface);
+    }
+
+    .lexicon-filters input { flex: 1; min-width: 210px; }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .btn-delete {
+      border: 0;
+      background: transparent;
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* نافذة إضافة مصطلح */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .modal-actions .btn-ghost,
+    .modal-actions .btn-primary {
+      flex: 1;
+      padding: 10px 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 60;
+      background: var(--brand-dark);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(2, 44, 34, 0.3);
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+<body>
 
   <!-- شاشة الدخول -->
-  <div id="authScreen" class="min-h-screen flex flex-col lg:flex-row">
-    <div class="w-full lg:w-1/2 flex flex-col justify-between p-8 lg:p-16 bg-white">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-900 flex items-center justify-center text-white font-bold">س</div>
+  <section id="authScreen" class="auth-shell">
+    <div class="auth-pane">
+      <div class="brand">
+        <div class="brand-mark">س</div>
         <div>
-          <span class="text-xl font-bold text-emerald-900">سياق</span>
-          <span class="text-xs font-bold text-emerald-600 tracking-widest mr-1.5 uppercase">SIYAQ</span>
+          <strong style="font-size:20px;color:var(--brand);">سياق</strong>
+          <span class="brand-sub">SIYAQ</span>
         </div>
       </div>
 
-      <div class="max-w-md w-full mx-auto my-auto py-10">
-        <h1 class="text-2xl lg:text-3xl font-bold text-slate-900 mb-2">حياك الله في سياق</h1>
-        <p class="text-slate-500 text-sm mb-8">مساحة عمل جاهزة لعرض Row Seven مع بنك المصطلحات وقواعد «تجنب».</p>
+      <div class="auth-card">
+        <h1>حياك الله في سياق</h1>
+        <p>مساحة عمل جاهزة لعرض Row Seven مع بنك المصطلحات وقواعد «تجنب» دون أي اعتماد خارجي.</p>
 
-        <form onsubmit="handleLogin(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">البريد الإلكتروني</label>
-            <input type="email" id="loginEmail" required value="row7@siyaq.sa" dir="ltr"
-              class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-800 text-sm text-left">
-          </div>
+        <div class="field">
+          <label for="loginEmail">البريد الإلكتروني</label>
+          <input id="loginEmail" type="email" value="row7@siyaq.sa" dir="ltr">
+        </div>
 
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">الحساب / القطاع</label>
-            <select id="loginSector" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-800 text-sm bg-white">
-              <option value="row7">Row Seven — إعلام ومؤسسات</option>
-              <option value="tech">تقنية وبرمجيات</option>
-              <option value="ecommerce">تجارة إلكترونية</option>
-            </select>
-          </div>
+        <div class="field">
+          <label for="loginSector">الحساب / القطاع</label>
+          <select id="loginSector">
+            <option value="Row Seven — إعلام ومؤسسات">Row Seven — إعلام ومؤسسات</option>
+            <option value="تقنية وبرمجيات">تقنية وبرمجيات</option>
+            <option value="تجارة إلكترونية">تجارة إلكترونية</option>
+          </select>
+        </div>
 
-          <button type="submit" class="w-full py-3.5 px-4 bg-emerald-900 hover:bg-emerald-950 text-white font-semibold rounded-xl transition text-sm">
-            دخول مساحة العمل ←
-          </button>
-        </form>
+        <button id="enterBtn" type="button" class="btn-primary">دخول مساحة العمل ←</button>
       </div>
 
-      <div class="text-xs text-slate-400">© 2026 سياق SIYAQ</div>
+      <div style="font-size:12px;color:#94a3b8;">© 2026 سياق SIYAQ</div>
     </div>
 
-    <div class="hidden lg:flex lg:w-1/2 bg-emerald-900 text-white p-16 flex-col justify-center">
-      <h2 class="text-3xl font-bold leading-snug mb-4">لهجة سعودية أصيلة </h2>
-      <p class="text-emerald-100 text-sm leading-relaxed">
-        نضبط المصطلح والنبرة من نجد للحجاز للأحساء حسب جمهورك... 
-هرجة ترفع البراند، ما تنزله!
-
+    <div class="auth-hero">
+      
+      <h2>لهجة سعودية أصيلة </h2>
+      <p>
+   نضبط المصطلح والنبرة من نجد للحجاز للأحساء حسب جمهورك ... هرجة ترفع البراند، ما تنزله!
       </p>
+      
     </div>
-  </div>
+  </section>
 
   <!-- التطبيق الرئيسي -->
-  <div id="mainApp" class="hidden min-h-screen flex flex-col">
-    <header class="glass-header border-b border-slate-200 sticky top-0 z-30">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <div class="flex items-center gap-6">
-          <button type="button" class="text-lg font-bold text-emerald-900" onclick="switchTab('editor')">سياق SIYAQ</button>
-          <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-            <button type="button" id="nav-editor" onclick="switchTab('editor')" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-emerald-900 shadow-sm">
-              محرر السياق
-            </button>
-            <button type="button" id="nav-lexicon" onclick="switchTab('lexicon')" class="px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 flex items-center gap-2">
-              <span>بنك الكلمات</span>
-              <span id="lexiconBadge" class="px-2 py-0.5 text-[11px] rounded-full bg-emerald-100 text-emerald-900 font-bold">10,000</span>
-            </button>
-          </nav>
-        </div>
+  <section id="mainApp" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="brandHomeBtn" type="button" class="btn-ghost" style="border:0;background:transparent;padding:0;color:var(--brand);font-size:17px;font-weight:700;">
+          سياق SIYAQ
+        </button>
+        <nav class="nav-tabs" aria-label="التنقل الرئيسي">
+          <button id="navEditor" type="button" class="nav-btn active">محرر السياق</button>
+          <button id="navLexicon" type="button" class="nav-btn">
+            <span>بنك الكلمات</span>
+            <span id="lexiconBadge" class="badge">3</span>
+          </button>
+        </nav>
+      </div>
 
-        <div class="flex items-center gap-3">
-          <div class="text-left hidden md:block">
-            <div id="userEmailDisplay" class="text-xs font-bold text-slate-800">row7@siyaq.sa</div>
-            <div id="userSectorDisplay" class="text-[11px] text-emerald-700">Row Seven</div>
-          </div>
-          <button type="button" onclick="handleLogout()" class="text-xs text-slate-500 hover:text-red-600 px-2 py-1">خروج</button>
+      <div class="topbar-right">
+        <div class="session-meta">
+          <div id="userEmailDisplay" class="session-email">row7@siyaq.sa</div>
+          <div id="userSectorDisplay" class="session-sector">Row Seven — إعلام ومؤسسات</div>
         </div>
+        <button id="logoutBtn" type="button" class="btn-ghost">خروج</button>
       </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <section id="tab-editor" class="fade-in space-y-5">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
-          <div>
-            <label for="toneSelect" class="block text-[11px] font-semibold text
+    <main class="container">
+      <!-- تبويب المحرر -->
+      <div id="tabEditor">
+        <div class="controls-card">
+          <div class="field" style="margin:0;">
+            <label for="toneSelect">النبرة</label>
+            <select id="toneSelect">
+              <option value="green">سعودية خضراء (محلية أصيلة)</option>
+              <option value="white">سعودية بيضاء (مؤسسية)</option>
+            </select>
+          </div>
+
+          <div class="field" style="margin:0;">
+            <label for="contentType">نوع المحتوى</label>
+            <select id="contentType">
+              <option value="institutional">محتوى مؤسسي (Row Seven)</option>
+              <option value="campaigns">حملات ومنصات</option>
+              <option value="support">ردود عملاء</option>
+            </select>
+          </div>
+
+          <button id="localizeBtn" type="button" class="btn-primary">توطين النص</button>
+        </div>
+
+        <div class="examples-row">
+          <span class="examples-label">أمثلة جاهزة:</span>
+          <button type="button" class="chip" data-ex="1">1. Row Seven (شراكة)</button>
+          <button type="button" class="chip" data-ex="2">2. رد على عميل</button>
+          <button type="button" class="chip" data-ex="3">3. أسعار وخصومات</button>
+          <button type="button" class="chip" data-ex="4">4. مناسبة وطنية / رمضان</button>
+        </div>
+
+        <div class="editor-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <span>النص الأصلي</span>
+              <button id="clearSourceBtn" type="button" class="btn-ghost" style="padding:4px 10px;">مسح</button>
+            </div>
+            <textarea id="sourceText" placeholder="اختر مثالاً من الأعلى أو اكتب نصك..."></textarea>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head emerald">
+              <span>النص النهائي</span>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span id="engineStatus" style="font-size:11px;font-weight:600;">سعودية خضراء (محلية أصيلة)</span>
+                <button id="copyBtn" type="button" class="btn-ghost" style="padding:4px 10px;">نسخ</button>
+              </div>
+            </div>
+            <div id="resultBox" class="result-body">النتيجة ستظهر هنا.</div>
+            <div id="appliedTermsBar" class="notes-bar hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- تبويب بنك الكلمات -->
+      <div id="tabLexicon" class="hidden">
+        <div class="lexicon-toolbar">
+          <div class="lexicon-filters">
+            <input id="searchLexicon" type="text" placeholder="ابحث في القاموس...">
+            <select id="filterSource">
+              <option value="all">الكل</option>
+              <option value="custom">Row7 / خاص</option>
+              <option value="system">بنك سياق</option>
+            </select>
+          </div>
+          <button id="openModalBtn" type="button" class="btn-primary" style="width:auto;padding:10px 16px;">+ إضافة مصطلح</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>بدلاً من / الأصل</th>
+                <th>المقابل المحلي</th>
+                <th>التصنيف</th>
+                <th>الملاءمة</th>
+                <th style="text-align:left;">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="lexiconTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- نافذة إضافة مصطلح -->
+  <div id="termModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>إضافة مصطلح</h3>
+        <button id="closeModalBtn" type="button" class="btn-ghost" style="padding:4px 10px;">×</button>
+      </div>
+      <div class="field">
+        <label for="termOriginal">بدلاً من / الأصل</label>
+        <input id="termOriginal" type="text" placeholder="مثال: يسعدنا الإعلان عن">
+      </div>
+      <div class="field">
+        <label for="termSaudi">المقابل المحلي</label>
+        <input id="termSaudi" type="text" placeholder="مثال: نعلن بفخر عن">
+      </div>
+      <div class="field">
+        <label for="termSector">التصنيف</label>
+        <select id="termSector">
+          <option value="أساسيات">أساسيات</option>
+          <option value="تحية ورد">تحية ورد</option>
+          <option value="CTA">CTA</option>
+          <option value="عام">عام</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelModalBtn" type="button" class="btn-ghost">إلغاء</button>
+        <button id="saveTermBtn" type="button" class="btn-primary">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      const EXAMPLES = {
+        1: 'يسعدنا الإعلان عن شراكتنا الاستراتيجية الجديدة مع Row Seven لتقديم تجربة إعلامية ومؤسسية متكاملة.',
+        2: 'نعتذر عن التأخير ونؤكد أن فريق الدعم يعمل على حل مشكلتك في أقرب وقت.',
+        3: 'احصل على خصم خاص لفترة محدودة على الباقات السنوية قبل انتهاء العرض.',
+        4: 'كل عام وأنتم بخير بمناسبة اليوم الوطني ورمضان المبارك، نسأل الله أن يعيده علينا وعليكم.'
+      };
+
+      const RULES = [
+        { from: 'يسعدنا الإعلان عن شراكتنا الاستراتيجية الجديدة', to: 'نعلن بفخر شراكتنا الجديدة', note: 'تجنب الحشو الإنشائي' },
+        { from: 'تجربة إعلامية ومؤسسية متكاملة', to: 'منظومة إعلامية متكاملة على أصولها', note: 'سعودية خضراء' },
+        { from: 'نعتذر عن التأخير', to: 'حقك علينا، تأخرنا شوي', note: 'أقرب للعميل' },
+        { from: 'في أقرب وقت', to: 'بأسرع ما يمكن', note: 'تجنب الصيغ العامة' },
+        { from: 'احصل على خصم خاص لفترة محدودة', to: 'عروضنا الخاصة ما تفوتك لين يخلص الوقت', note: 'دعوة مباشرة' },
+        { from: 'كل عام وأنتم بخير', to: 'عساكم من عواده / مبارك عليكم الشهر', note: 'ملاءمة المناسبات' }
+      ];
+
+      let lexicon = [
+        { id: 1, original: 'يسعدنا الإعلان عن', saudi: 'نعلن بكل فخر عن', sector: 'أساسيات', fit: 'عالية', source: 'custom' },
+        { id: 2, original: 'نعتذر عن التأخير', saudi: 'حقك علينا، تأخرنا شوي', sector: 'تحية ورد', fit: 'عالية', source: 'system' },
+        { id: 3, original: 'اشترك الآن', saudi: 'سجّل معنا الحين', sector: 'CTA', fit: 'ممتازة', source: 'custom' }
+      ];
+
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const toast = $('toast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.add('hidden'), 1800);
+      }
+
+      function enterWorkspace() {
+        const email = ($('loginEmail').value || 'row7@siyaq.sa').trim();
+        const sector = $('loginSector').value || 'Row Seven — إعلام ومؤسسات';
+        $('userEmailDisplay').textContent = email;
+        $('userSectorDisplay').textContent = sector;
+        $('authScreen').classList.add('hidden');
+        $('mainApp').classList.remove('hidden');
+        renderLexicon();
+      }
+
+      function logoutWorkspace() {
+        $('mainApp').classList.add('hidden');
+        $('authScreen').classList.remove('hidden');
+      }
+
+      function switchTab(tab) {
+        const isLex = tab === 'lexicon';
+        $('tabEditor').classList.toggle('hidden', isLex);
+        $('tabLexicon').classList.toggle('hidden', !isLex);
+        $('navEditor').classList.toggle('active', !isLex);
+        $('navLexicon').classList.toggle('active', isLex);
+        if (isLex) renderLexicon();
+      }
+
+      function runLocalization() {
+        const raw = ($('sourceText').value || '').trim();
+        const tone = $('toneSelect').value;
+        $('engineStatus').textContent =
+          tone === 'green' ? 'سعودية خضراء (محلية أصيلة)' : 'سعودية بيضاء (مؤسسية)';
+
+        if (!raw) {
+          $('resultBox').textContent = 'اكتب نصاً أو اختر مثالاً من الأعلى.';
+          $('appliedTermsBar').classList.add('hidden');
+          return;
+        }
+
+        let out = raw;
+        const notes = [];
+
+        RULES.forEach((r) => {
+          if (out.includes(r.from)) {
+            out = out.split(r.from).join(r.to);
+            notes.push(`${r.from} ← ${r.to} (${r.note})`);
+          }
+        });
+
+        lexicon.forEach((item) => {
+          if (out.includes(item.original)) {
+            out = out.split(item.original).join(item.saudi);
+            notes.push(`${item.original} ← ${item.saudi}`);
+          }
+        });
+
+        if (tone === 'white') {
+          out = out.replaceAll('شوي', 'قليلاً').replaceAll('الحين', 'الآن');
+        }
+
+        $('resultBox').textContent = out;
+        if (notes.length) {
+          $('appliedTermsBar').textContent = 'قواعد «تجنب» المطبقة: ' + notes.join(' • ');
+          $('appliedTermsBar').classList.remove('hidden');
+        } else {
+          $('appliedTermsBar').classList.add('hidden');
+        }
+      }
+
+      function renderLexicon() {
+        const q = ($('searchLexicon').value || '').trim();
+        const src = $('filterSource').value;
+        $('lexiconBadge').textContent = String(lexicon.length);
+
+        const rows = lexicon.filter((item) => {
+          const okSrc = src === 'all' || item.source === src;
+          const okQ = !q || item.original.includes(q) || item.saudi.includes(q) || item.sector.includes(q);
+          return okSrc && okQ;
+        });
+
+        $('lexiconTableBody').innerHTML = rows.map((item) => `
+          <tr>
+            <td>${item.original}</td>
+            <td><strong style="color:var(--brand);">${item.saudi}</strong></td>
+            <td>${item.sector}</td>
+            <td>${item.fit}</td>
+            <td style="text-align:left;">
+              <button type="button" class="btn-delete" data-del="${item.id}">حذف</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      $('enterBtn').addEventListener('click', enterWorkspace);
+      $('logoutBtn').addEventListener('click', logoutWorkspace);
+      $('brandHomeBtn').addEventListener('click', () => switchTab('editor'));
+      $('navEditor').addEventListener('click', () => switchTab('editor'));
+      $('navLexicon').addEventListener('click', () => switchTab('lexicon'));
+      $('localizeBtn').addEventListener('click', runLocalization);
+      $('toneSelect').addEventListener('change', runLocalization);
+
+      $('clearSourceBtn').addEventListener('click', () => {
+        $('sourceText').value = '';
+        $('resultBox').textContent = 'النتيجة ستظهر هنا.';
+        $('appliedTermsBar').classList.add('hidden');
+      });
+
+      $('copyBtn').addEventListener('click', () => {
+        const text = $('resultBox').textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('تم نسخ النص')).catch(() => showToast('تعذر النسخ'));
+        }
+      });
+
+      document.querySelectorAll('.chip[data-ex]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          $('sourceText').value = EXAMPLES[btn.dataset.ex] || '';
+          runLocalization();
+        });
+      });
+
+      $('openModalBtn').addEventListener('click', () => $('termModal').classList.remove('hidden'));
+      $('closeModalBtn').addEventListener('click', () => $('termModal').classList.add('hidden'));
+      $('cancelModalBtn').addEventListener('click', () => $('termModal').classList.add('hidden'));
+
+      $('saveTermBtn').addEventListener('click', () => {
+        const original = ($('termOriginal').value || '').trim();
+        const saudi = ($('termSaudi').value || '').trim();
+        const sector = $('termSector').value || 'عام';
+        if (!original || !saudi) return;
+        lexicon.unshift({ id: Date.now(), original, saudi, sector, fit: 'عالية', source: 'custom' });
+        $('termOriginal').value = '';
+        $('termSaudi').value = '';
+        $('termModal').classList.add('hidden');
+        renderLexicon();
+        showToast('تمت إضافة المصطلح');
+      });
+
+      $('lexiconTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-del]');
+        if (!btn) return;
+        const id = Number(btn.dataset.del);
+        lexicon = lexicon.filter((item) => item.id !== id);
+        renderLexicon();
+        showToast('تم حذف المصطلح');
+      });
+
+      $('searchLexicon').addEventListener('input', renderLexicon);
+      $('filterSource').addEventListener('change', renderLexicon);
+    })();
+  </script>
+</body>
+</html>
