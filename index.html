@@ -3,12 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سياق | SIYAQ - منصة التوطين</title>
+  <title>سياق | SIYAQ - حوكمة المصطلحات والتوطين</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif; }
+    .glass-header { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); }
+    .fade-in { animation: fadeIn 0.2s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
 
@@ -53,9 +59,11 @@
     </div>
 
     <div class="hidden lg:flex lg:w-1/2 bg-emerald-900 text-white p-16 flex-col justify-center">
-      <h2 class="text-3xl font-bold leading-snug mb-4">سعودية خضراء (محلية أصيلة)</h2>
+      <h2 class="text-3xl font-bold leading-snug mb-4">لهجة سعودية أصيلة </h2>
       <p class="text-emerald-100 text-sm leading-relaxed">
-        حوكمة مصطلحات، فحص «تجنب»، ومقارنات جاهزة للعرض الأونلاين بدون تعقيد.
+        نضبط المصطلح والنبرة من نجد للحجاز للأحساء حسب جمهورك... 
+هرجة ترفع البراند، ما تنزله!
+
       </p>
     </div>
   </div>
@@ -65,12 +73,12 @@
     <header class="glass-header border-b border-slate-200 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <div class="flex items-center gap-6">
-          <span class="text-lg font-bold text-emerald-900 cursor-pointer" onclick="switchTab('editor')">سياق SIYAQ</span>
+          <button type="button" class="text-lg font-bold text-emerald-900" onclick="switchTab('editor')">سياق SIYAQ</button>
           <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
-            <button id="nav-editor" onclick="switchTab('editor')" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-emerald-900 shadow-sm">
+            <button type="button" id="nav-editor" onclick="switchTab('editor')" class="px-4 py-1.5 rounded-lg text-sm font-semibold bg-white text-emerald-900 shadow-sm">
               محرر السياق
             </button>
-            <button id="nav-lexicon" onclick="switchTab('lexicon')" class="px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 flex items-center gap-2">
+            <button type="button" id="nav-lexicon" onclick="switchTab('lexicon')" class="px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 flex items-center gap-2">
               <span>بنك الكلمات</span>
               <span id="lexiconBadge" class="px-2 py-0.5 text-[11px] rounded-full bg-emerald-100 text-emerald-900 font-bold">10,000</span>
             </button>
@@ -82,7 +90,7 @@
             <div id="userEmailDisplay" class="text-xs font-bold text-slate-800">row7@siyaq.sa</div>
             <div id="userSectorDisplay" class="text-[11px] text-emerald-700">Row Seven</div>
           </div>
-          <button onclick="handleLogout()" class="text-xs text-slate-500 hover:text-red-600 px-2 py-1">خروج</button>
+          <button type="button" onclick="handleLogout()" class="text-xs text-slate-500 hover:text-red-600 px-2 py-1">خروج</button>
         </div>
       </div>
     </header>
@@ -91,108 +99,4 @@
       <section id="tab-editor" class="fade-in space-y-5">
         <div class="bg-white p-4 rounded-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
           <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">النبرة</label>
-            <select id="toneSelect" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50 font-semibold text-emerald-900">
-              <option value="green">سعودية خضراء (محلية أصيلة)</option>
-              <option value="white">سعودية بيضاء (مؤسسية)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 mb-1">نوع المحتوى</label>
-            <select id="contentType" class="w-full p-2.5 rounded-xl border border-slate-200 text-sm bg-slate-50">
-              <option value="institutional">محتوى مؤسسي (Row Seven)</option>
-              <option value="campaigns">حملات ومنصات</option>
-              <option value="support">ردود عملاء</option>
-            </select>
-          </div>
-          <button id="localizeBtn" onclick="runLocalization()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-900 hover:bg-emerald-950 text-white text-sm font-semibold transition">
-            توطين النص
-          </button>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold text-slate-500">أمثلة جاهزة:</span>
-          <button onclick="loadExample(1)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-700 text-xs font-medium">1. Row Seven (شراكة)</button>
-          <button onclick="loadExample(2)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-700 text-xs font-medium">2. رد على عميل</button>
-          <button onclick="loadExample(3)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-700 text-xs font-medium">3. أسعار وخصومات</button>
-          <button onclick="loadExample(4)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-700 text-xs font-medium">4. مناسبة وطنية / رمضان</button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="bg-white rounded-2xl border border-slate-200 flex flex-col min-h-[300px]">
-            <div class="px-5 py-3 border-b border-slate-100 bg-slate-50 text-xs font-bold text-slate-700">النص الأصلي</div>
-            <textarea id="sourceText" placeholder="اختر مثالاً من الأعلى أو اكتب نصك..." class="p-5 flex-1 text-sm leading-relaxed resize-none focus:outline-none"></textarea>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 flex flex-col min-h-[300px]">
-            <div class="px-5 py-3 border-b border-slate-100 flex justify-between bg-emerald-50/50">
-              <span class="text-xs font-bold text-emerald-900">النص النهائي</span>
-              <div class="flex items-center gap-3">
-                <span id="engineStatus" class="text-[11px] text-emerald-700 font-medium"></span>
-                <button onclick="copyResult()" class="text-xs font-semibold text-emerald-800">نسخ</button>
-              </div>
-            </div>
-            <div id="resultBox" class="p-5 flex-1 text-sm leading-relaxed text-slate-700 whitespace-pre-line">النتيجة ستظهر هنا.</div>
-            <div id="appliedTermsBar" class="hidden px-5 py-3 bg-amber-50 border-t border-amber-200 text-xs text-amber-900 leading-relaxed"></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="tab-lexicon" class="hidden fade-in space-y-4">
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row gap-3 justify-between">
-          <div class="flex gap-3 flex-1">
-            <input type="text" id="searchLexicon" oninput="renderLexiconTable()" placeholder="ابحث في القاموس..." class="flex-1 px-4 py-2 rounded-xl border border-slate-200 text-sm">
-            <select id="filterSource" onchange="renderLexiconTable()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm bg-slate-50">
-              <option value="all">الكل</option>
-              <option value="custom">Row7 / خاص</option>
-              <option value="system">بنك سياق</option>
-            </select>
-          </div>
-          <button onclick="openAddModal()" class="py-2 px-4 rounded-xl bg-emerald-900 text-white text-sm font-semibold">+ إضافة مصطلح</button>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
-          <table class="w-full text-sm text-right">
-            <thead class="bg-slate-50 text-slate-500 text-xs border-b border-slate-200">
-              <tr>
-                <th class="py-3 px-5">بدلاً من / الأصل</th>
-                <th class="py-3 px-5">المقابل المحلي</th>
-                <th class="py-3 px-5">التصنيف</th>
-                <th class="py-3 px-5">الملاءمة</th>
-                <th class="py-3 px-5 text-left">إجراء</th>
-              </tr>
-            </thead>
-            <tbody id="lexiconTableBody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <div id="termModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6">
-      <div class="flex justify-between mb-4">
-        <h3 id="modalTitle" class="text-base font-bold">إضافة مصطلح</h3>
-        <button onclick="closeModal()" class="text-slate-400">×</button>
-      </div>
-      <form onsubmit="saveTerm(event)" class="space-y-3">
-        <input type="hidden" id="editTermId">
-        <input type="text" id="termOriginal" required placeholder="بدلاً من / الأصل" class="w-full px-3 py-2 rounded-xl border text-sm">
-        <input type="text" id="termSaudi" required placeholder="المقابل المحلي" class="w-full px-3 py-2 rounded-xl border text-sm">
-        <select id="termSector" class="w-full px-3 py-2 rounded-xl border text-sm bg-white">
-          <option value="أساسيات">أساسيات</option>
-          <option value="تحية ورد">تحية ورد</option>
-          <option value="CTA">CTA</option>
-          <option value="عام">عام</option>
-        </select>
-        <div class="flex gap-2 pt-2">
-          <button type="button" onclick="closeModal()" class="flex-1 py-2 rounded-xl border text-sm">إلغاء</button>
-          <button type="submit" class="flex-1 py-2 rounded-xl bg-emerald-900 text-white text-sm font-semibold">حفظ</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
-</body>
-</html>
+            <label for="toneSelect" class="block text-[11px] font-semibold text
